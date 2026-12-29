@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Paper Saver 論文快存",
+  "version": "1.0.0",
+  "description": "按一個鍵，把論文的標題、網址、日期、會議存進可搜尋的清單。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsWnjQs++BGMM12EejfJY8ZQp749UvxP3JMvukzNJ/ZyBi15xI5xJRHnYZQiXmx3/LgtEQpUSUthHPzdX03gJgF0bID3kT+Yn3eGHasrttQFGbwbAPv90IwbxTKY6+jzKi0Xa7qtP/u8OjEPXfc7WTtrYvA6zz8QregK1ByEXd5WX1Ia6CusN1EL/V7eezJOxTpB3J+CqdHUf8v/UOwL7D0smN6n3+RAhU9Kbw4RqfMbcGnsNaTlOv+68viMpNBTC5EP9WG784XlAVXqxC8sQ/ust9wDDs/tpPfy1MxY3kxdUS7i3wg1jKsLynXYdsZh4rjq0yx5dYexKivVT6SQByQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage", "alarms", "contextMenus"],
+  "host_permissions": [
+    "https://arxiv.org/*", "https://openreview.net/*", "https://aclanthology.org/*",
+    "https://openaccess.thecvf.com/*", "https://proceedings.mlr.press/*",
+    "https://proceedings.neurips.cc/*", "https://papers.nips.cc/*",
+    "https://api.semanticscholar.org/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "存這篇論文" },
+  "options_page": "list.html",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+S" }, "description": "存這篇論文" },
+    "open-list": { "suggested_key": { "default": "Alt+L" }, "description": "打開論文清單" }
+  }
+}

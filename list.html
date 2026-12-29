@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>我的論文清單</title><link rel="icon" href="icons/48.png"><link rel="stylesheet" href="style.css">
+<body class="list">
+<header><h1>我的論文</h1>
+<input type="search" id="q" placeholder="搜尋標題、會議、年份、筆記…（空格隔開多個關鍵字）" aria-label="搜尋" autofocus>
+<button id="csv">匯出 CSV</button><button id="backup">備份</button><button id="restore">還原</button>
+<input type="file" id="file" accept=".json" hidden></header>
+<p class="hint" id="count" role="status"></p>
+<table id="table"><thead><tr>
+<th><button data-s="title">標題</button></th><th class="c-venue"><button data-s="venue">會議／期刊</button></th>
+<th class="c-date"><button data-s="published">發表日期</button></th><th class="c-date"><button data-s="savedAt">存入日期</button></th>
+<th class="c-note"><button data-s="note">筆記</button></th><th class="c-del"></th></tr></thead><tbody id="rows"></tbody></table>
+<p class="empty" id="empty" hidden></p>
+<div class="undo" id="undo" hidden>已刪除 <button id="undoBtn">復原</button></div>
+<script type="module" src="list.js"></script></body></html>
